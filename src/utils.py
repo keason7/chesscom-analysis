@@ -29,4 +29,9 @@ def extract_id(url):
 
 
 def open_game_analysis(url):
-    webbrowser.get("firefox").open_new_tab(url)
+
+    try:
+        webbrowser.get("firefox").open_new_tab(url)
+    except Exception:
+        print(url)
+    # webbrowser.get("firefox").open_new_tab(url)
