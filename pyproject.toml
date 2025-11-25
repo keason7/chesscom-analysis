@@ -1,0 +1,22 @@
+[project]
+name = "chesscom-analysis"
+version = "1.0.0"
+description = "Analyse Chess.com games using Lichess's analysis engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+authors = [{ name = "keason7" }]
+
+dependencies = ["python-dotenv", "requests"]
+
+[project.scripts]
+chess-analysis = "main:cli"
+
+[project.urls]
+Homepage = "https://github.com/keason7/chesscom-analysis"
+Issues = "https://github.com/keason7/chesscom-analysis/issues"
+
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"

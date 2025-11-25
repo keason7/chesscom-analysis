@@ -3,9 +3,9 @@ import os
 
 from dotenv import load_dotenv
 
-from src.chesscom import get_game, get_latest_game
-from src.lichess import post_game
-from src.utils import check_args, open_game_analysis
+from chesscom import get_game, get_latest_game
+from lichess import post_game
+from utils import check_args, open_game_analysis
 
 
 def main(arguments):
@@ -25,7 +25,7 @@ def main(arguments):
     open_game_analysis(lichess_game["url"])
 
 
-if __name__ == "__main__":
+def cli():
     parser = argparse.ArgumentParser(description="Analyse a Chess.com game within Lichess engine.")
 
     parser.add_argument(
@@ -48,3 +48,7 @@ if __name__ == "__main__":
 
     check_args(parser, args)
     main(args)
+
+
+if __name__ == "__main__":
+    cli()

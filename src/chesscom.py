@@ -1,6 +1,6 @@
 import requests
 
-from src.utils import extract_id, extract_ym
+from utils import extract_id, extract_ym
 
 
 def get_complete_monthly_archives(username, month, year, timeout=10):
