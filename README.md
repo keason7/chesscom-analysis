@@ -173,17 +173,35 @@ docker rmi chesscom-analysis:latest
 <summary>Usage</summary>
 <br/>
 
-Run the image.
+Run the image. On linux an alias can be done for short command.
 
 ```bash
+# show help
+docker run --rm -e CHESSCOM_USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -h
+
+# import latest game to Lichess and print Lichess game url
+docker run --rm -e CHESSCOM_USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -l
+
+# import a game by ID to Lichess and print Lichess game url
+docker run --rm -e CHESSCOM_USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -i 1234
+
+
+# to open the game to the browser add the following to the existing command
+
 # linux
-docker run --rm -e CHESSCOM_USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -l | xargs xdg-open > /dev/null 2>&1
+docker run --rm ... | xargs xdg-open > /dev/null 2>&1
 
 # mac
-docker run --rm -e CHESSCOM_USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -l | xargs open > /dev/null 2>&1
+docker run --rm -e ... | xargs open > /dev/null 2>&1
 
 # windows
-docker run --rm -e CHESSCOM*USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -l | ForEach-Object { Start-Process $* }
+docker run --rm -e ... | ForEach-Object { Start-Process $* }
+```
+
+Full example.
+
+```bash
+docker run --rm -e CHESSCOM_USERNAME=username -e API_TOKEN_LICHESS=token chesscom-analysis -l | xargs xdg-open > /dev/null 2>&1
 ```
 
 </details>
