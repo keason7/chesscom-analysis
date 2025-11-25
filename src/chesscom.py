@@ -1,6 +1,6 @@
 import requests
 
-from src.utils import extract_ym, extract_id
+from src.utils import extract_id, extract_ym
 
 
 def get_complete_monthly_archives(username, month, year, timeout=10):
@@ -23,9 +23,14 @@ def get_list_of_monthly_archives(username, timeout=10):
 
 def get_latest_game(username):
     archives = get_list_of_monthly_archives(username)[::-1]
-    year, month = extract_ym(max(archives, key=extract_ym))
+    if not archives:
+        return None
 
+    year, month = extract_ym(max(archives, key=extract_ym))
     games = get_complete_monthly_archives(username, f"{month:02d}", f"{year:04d}")
+
+    if not games:
+        return None
 
     return max(games, key=lambda d: d["end_time"])
 
