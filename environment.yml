@@ -1,8 +1,0 @@
-name: chesscom-analysis
-channels:
-  - default
-  - conda-forge
-dependencies:
-  - pip==25.3
-  - python==3.14.0
-  - requests==2.32.5
