@@ -69,7 +69,7 @@ Launch outside env.
 ```bash
 deactivate
 
-sudo ln -s /absolute/path/to/.venv/bin/chesscom-analysis /usr/local/bin/chessanalysis
+sudo ln -s /absolute/path/to/.venv/bin/chesscom-analysis /usr/local/bin/chesscom-analysis
 ```
 
 </details>
