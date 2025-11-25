@@ -1,3 +1,5 @@
+"""Main script."""
+
 import argparse
 import os
 
@@ -8,24 +10,38 @@ from lichess import post_game
 from utils import check_args, open_game_analysis
 
 
-def main(arguments):
+def run(arguments):
+    """Run chess.com game within lichess engine.
+
+    Args:
+        arguments (argparse.Namespace): Argpaser arguments.
+
+    Raises:
+        ValueError: Input game ID not found.
+    """
     chesscom_game = None
+    # load dotenv file
     load_dotenv()
 
+    # fetch latest game
     if arguments.latest is not False:
         chesscom_game = get_latest_game(os.environ.get("CHESSCOM_USERNAME"))
 
+    # fetch game by id
     if arguments.id_game is not False:
         chesscom_game = get_game(os.environ.get("CHESSCOM_USERNAME"), arguments.id_game)
 
+    # game not found
     if chesscom_game is None:
         raise ValueError(f"Input game ID {arguments.id_game} not found.")
 
+    # import game in lichess and open it in browser
     lichess_game = post_game(chesscom_game["pgn"], os.environ.get("API_TOKEN_LICHESS"))
     open_game_analysis(lichess_game["url"])
 
 
 def cli():
+    """Command line entry point."""
     parser = argparse.ArgumentParser(description="Analyse a Chess.com game within Lichess engine.")
 
     parser.add_argument(
@@ -47,7 +63,7 @@ def cli():
     args = parser.parse_args()
 
     check_args(parser, args)
-    main(args)
+    run(args)
 
 
 if __name__ == "__main__":
