@@ -24,7 +24,7 @@ jobs:
       - name: Run tests
         run: |
           export PYTHONPATH="${PYTHONPATH}:${GITHUB_WORKSPACE}/src"
-          pytest
+          pytest -v
 
       - name: Build package
         run: |
