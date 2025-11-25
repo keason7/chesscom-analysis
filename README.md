@@ -55,13 +55,13 @@ Launch from venv.
 
 ```bash
 # analyze latest game
-chess-analysis -l
+chesscom-analysis -l
 
 # analyze a game by an ID
-chess-analysis -i 1234
+chesscom-analysis -i 1234
 
 # show help
-chess-analysis -h
+chesscom-analysis -h
 ```
 
 Launch outside env.
@@ -69,7 +69,7 @@ Launch outside env.
 ```bash
 deactivate
 
-sudo ln -s /absolute/path/to/.venv/bin/chess-analysis /usr/local/bin/chessanalysis
+sudo ln -s /absolute/path/to/.venv/bin/chesscom-analysis /usr/local/bin/chessanalysis
 ```
 
 </details>
