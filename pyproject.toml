@@ -8,7 +8,7 @@ license = { file = "LICENSE" }
 
 authors = [{ name = "keason7" }]
 
-dependencies = ["python-dotenv", "requests"]
+dependencies = ["pytest", "python-dotenv", "requests"]
 
 [project.scripts]
 chess-analysis = "run:cli"
