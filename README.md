@@ -1,5 +1,9 @@
 # chesscom-analysis
 
+## About
+
+Analyse a Chess.com game within Lichess engine. In a single command line open directly a specific game or the latest chess.com game to a Lichess tab.
+
 ## Installation
 
 ### Pip package
