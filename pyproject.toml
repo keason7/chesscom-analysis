@@ -11,7 +11,7 @@ authors = [{ name = "keason7" }]
 dependencies = ["pytest", "python-dotenv", "requests"]
 
 [project.scripts]
-chess-analysis = "run:cli"
+chesscom-analysis = "run:cli"
 
 [project.urls]
 Homepage = "https://github.com/keason7/chesscom-analysis"

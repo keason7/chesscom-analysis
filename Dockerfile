@@ -14,4 +14,4 @@ RUN pip install --upgrade pip setuptools wheel
 RUN pip install .
 
 # entrypoint command
-ENTRYPOINT ["chess-analysis"]
+ENTRYPOINT ["chesscom-analysis"]
