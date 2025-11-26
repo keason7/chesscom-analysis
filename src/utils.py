@@ -58,6 +58,29 @@ def extract_id(url):
     return url.split("/")[-1]
 
 
+def get_player_board_side(username, game):
+    """Fetch board side for query player.
+
+    Args:
+        username (str): Player name.
+        game (dict): Chesscom game
+
+    Raises:
+        ValueError: Player not found in game metadatas.
+
+    Returns:
+        str: Board side.
+    """
+    if username.lower() == game["black"]["username"].lower():
+        return "black"
+
+    elif username.lower() == game["white"]["username"].lower():
+        return "white"
+
+    else:
+        raise ValueError("Player not found in game metadatas.")
+
+
 def open_game_analysis(url):
     """Open Lichess game analysis on user browser.
 

@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 from chesscom import get_game, get_latest_game
 from lichess import post_game
-from utils import check_args, open_game_analysis
+from utils import check_args, get_player_board_side, open_game_analysis
 
 
 def run(arguments):
@@ -35,9 +35,13 @@ def run(arguments):
     if chesscom_game is None:
         raise ValueError(f"Input game ID {arguments.id_game} not found.")
 
+    # fetch player board side
+    board_side = get_player_board_side(os.environ.get("CHESSCOM_USERNAME"), chesscom_game)
+
     # import game in lichess and open it in browser
     lichess_game = post_game(chesscom_game["pgn"], os.environ.get("API_TOKEN_LICHESS"))
-    open_game_analysis(lichess_game["url"])
+
+    open_game_analysis(lichess_game["url"] + f"/{board_side}")
 
 
 def cli():
